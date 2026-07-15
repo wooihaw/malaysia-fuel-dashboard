@@ -133,6 +133,15 @@ function setStatus(isLive) {
   const el = document.getElementById("data-status");
   el.textContent = isLive ? "Live" : "Cached";
   el.className = "badge " + (isLive ? "live" : "cached");
+
+  // Timestamp of when this page actually pulled the data.
+  const stamp = new Date().toLocaleString("en-MY", {
+    day: "numeric", month: "short", year: "numeric",
+    hour: "2-digit", minute: "2-digit", hour12: true,
+  });
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "local time";
+  const suffix = isLive ? "" : " (from cached snapshot — live fetch failed)";
+  document.getElementById("last-updated").textContent = `${stamp} (${tz})${suffix}`;
 }
 
 // ---- Rendering ----------------------------------------------------------
