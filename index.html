@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malaysia Fuel Price Dashboard</title>
+  <meta name="description" content="Weekly petrol (RON95, RON97) and diesel prices in Malaysia — subsidised and unsubsidised — with a fuel cost calculator." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://api.data.gov.my" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>⛽ Malaysia Fuel Price Dashboard</h1>
+      <p class="subtitle">Weekly RON95, RON97 &amp; diesel prices — subsidised and unsubsidised</p>
+      <p class="meta">
+        Data week: <span id="current-week">…</span>
+        · Source: <a href="https://data.gov.my/data-catalogue/fuelprice" target="_blank" rel="noopener">data.gov.my</a>
+        <span id="data-status" class="badge"></span>
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Price cards -->
+    <section aria-labelledby="prices-heading">
+      <h2 id="prices-heading">This week's prices <small>(change vs. previous week)</small></h2>
+      <div id="cards" class="cards">
+        <!-- cards injected by app.js -->
+        <div class="loading">Loading latest prices…</div>
+      </div>
+    </section>
+
+    <!-- Trend chart -->
+    <section aria-labelledby="trend-heading">
+      <h2 id="trend-heading">Price trend <small>(unsubsidised, last 12 weeks)</small></h2>
+      <div class="chart-box">
+        <canvas id="trendChart" height="120" aria-label="Line chart of weekly unsubsidised fuel prices"></canvas>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section aria-labelledby="calc-heading" class="calc-section">
+      <h2 id="calc-heading">Fuel cost calculator</h2>
+      <form id="calc-form" class="calc">
+        <div class="field">
+          <label for="fuel">Fuel type</label>
+          <select id="fuel">
+            <option value="ron95">RON95</option>
+            <option value="ron97">RON97</option>
+            <option value="diesel">Diesel</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="subsidy">Subsidy</label>
+          <select id="subsidy">
+            <!-- options injected based on fuel type -->
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="litres">Litres to pump (L)</label>
+          <input id="litres" type="number" min="0" step="0.01" value="30" inputmode="decimal" />
+        </div>
+
+        <div class="field price-preview">
+          <span class="label">Unit price</span>
+          <span id="unit-price" class="value">RM 0.00 / L</span>
+        </div>
+      </form>
+
+      <div class="result" id="result">
+        <span class="result-label">Total to pay</span>
+        <span class="result-amount" id="total-cost">RM 0.00</span>
+        <span class="result-note" id="result-note"></span>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        Prices are published weekly by the Ministry of Finance Malaysia via the Automatic Pricing Mechanism (APM).
+        Subsidised rates (BUDI95, SKPS, SKDS, East Malaysia diesel) apply only to eligible individuals/vehicles.
+        Figures shown are for reference only.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Chart.js (free CDN, MIT licensed) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

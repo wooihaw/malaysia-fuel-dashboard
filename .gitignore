@@ -1,0 +1,13 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Vercel
+.vercel/
+
+# Node (not used by this static site, but safe to ignore)
+node_modules/
+npm-debug.log*
